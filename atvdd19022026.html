@@ -59,8 +59,63 @@
         <p id="out_resto"></p>
     </div>
 
+    <div>
+        <h3>Ex 4</h3>
+        Insira o preço da pizza: <input type="number" name="" id="ipt_precoPizza_04">
+        <br>
+        Insira a quantidade de amigos: <input type="number" name="" id="ipt_qtdAmigos_04">
+        <br>
+        <br>
+        <button onclick="pizza()">#lovePizza</button>
+        <br>
+        <p id="out_pizza"></p>
+
+    </div>
+
+    <div>
+        <h3>Ex 5</h3>
+        Insira o preco da passagem: <input type="number" name="" id="ipt_valorPassagem_05">
+        <br>
+        Insira a quantidade de viagens que você fará p/ mês: <input type="number" name="" id="ipt_ViagensPMes_05">
+        <br>
+        <br>
+        <button onclick="economia()">Ver economia</button>
+        <br>
+        <p id="out_economia"></p>
+    </div>
+
+    <div>
+        <h3>Ex 6</h3>
+
+        Insira o nome do aluno: <input type="text" name="" id="nomeAluno">
+        <br>
+        Insira o valor da atividade avaliativa 1: <input type="number" name="" id="AtividadeAvaliativa1">
+        <br>
+        Insira o valor da atividade avaliativa 2: <input type="number" name="" id="AtividadeAvaliativa2">
+        <br>
+        Insira o valor da atividade avaliativa 3: <input type="number" name="" id="AtividadeAvaliativa3">
+        <br>
+        <button onclick="nota()">Mostrar nota</button>
+        <br>
+        <p id="somaAtividade"></p>
+        <p id="mediaAtividade"></p>
+    </div>
+
+    <div>
+        <h3>Ex 7</h3>
+        Insira a nota da avaliação continuada: <input type="number" name="" id="continuada">
+        <br>
+        Insira a nota da avaliação semenstral: <input type="number" name="" id="semestral">
+        <br>
+        Insira o nome do aluno: <input type="text" name="" id="nomeAluno_07">
+        <br>
+        <button onclick="notas()">calcular media</button>
+        <br>
+        <p id="out_notas"></p>
 
 
+
+    </div>
     <footer></footer>
 </body>
 
@@ -114,8 +169,8 @@
         }
     }
 
-    function divisao(dvd){
-        switch (dvd){
+    function divisao(dvd) {
+        switch (dvd) {
             case 1:
                 out_divisao.innerHTML = `A divisao de ${ipt_n1_03.value} por ${ipt_n2_03.value} é: ${Number(ipt_n1_03.value) / Number(ipt_n2_03.value)}`
                 out_resto.innerHTML = ""
@@ -130,5 +185,31 @@
                 break
         }
     }
+
+    function pizza() {
+        out_pizza.innerHTML = `Cada um dos ${ipt_qtdAmigos_04.value} amigos vai pagar R$${ipt_precoPizza_04.value / ipt_qtdAmigos_04.value}`;
+    }
+
+    function economia() {
+        out_economia.innerHTML = `Você economizará R$${(ipt_valorPassagem_05.value * ipt_ViagensPMes_05.value) / 2} por mês`
+    }
+
+    function nota() {
+        let soma = Number(AtividadeAvaliativa1.value) + Number(AtividadeAvaliativa2.value) + Number(AtividadeAvaliativa3.value)
+
+        somaAtividade.innerHTML = `A soma das suas atividade é: ${soma}`;
+        mediaAtividade.innerHTML = `${nomeAluno.value}, a média das suas atividades é: ${soma / 3}`;
+    }
+
+    function notas(){
+        let atvContinuada = continuada.value
+        let atvSemestral = semestral.value
+        let nomeAluno = nomeAluno_07.value
+        let media = atvContinuada * 0.4 + atvSemestral * 0.6
+
+        out_notas.innerHTML = `A media de ${nomeAluno} vai ser ${media}`
+
+    }
+
 
 </script>
