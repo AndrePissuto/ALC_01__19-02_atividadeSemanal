@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19022026</title>
+</head>
+
+<body>
+    <header></header>
+    <h1>Atividade semanal</h1>
+
+    <div>
+        <h3>Ex 1</h3>
+        Insira o primeiro numero: <input type="number" name="" id="ipt_n1_01">
+        <br>
+        Insira o segundo numero: <input type="number" name="" id="ipt_n2_01">
+        <br>
+        <br>
+        <div>
+            <button onclick="calc(1)">soma</button>
+            <button onclick="calc(2)">subtração</button>
+            <button onclick="calc(3)">multiplicação</button>
+            <button onclick="calc(4)">divisão</button>
+        </div>
+        <p id="out_operacao"></p>
+    </div>
+
+
+    <div>
+        <h3>Ex 2</h3>
+        Insira a sua idade: <input type="number" name="" id="ipt_idade_02">
+        <br>
+        <br>
+        <div>
+            <button onclick="aposentadoria(1)">aposentadoria Homem</button>
+            <button onclick="aposentadoria(2)">aposentadoria Mulher</button>
+        </div>
+        <br>
+        <p id="out_aposentadoria"></p>
+    </div>
+
+    <div>
+        <h3>Ex 3</h3>
+        Insira o primeiro numero: <input type="number" name="" id="ipt_n1_03">
+        <br>
+        Insira o segundo numero: <input type="number" name="" id="ipt_n2_03">
+
+        <br>
+        <br>
+        <div>
+            <button onclick="divisao(1)">Quociente</button>
+            <button onclick="divisao(2)">Resto</button>
+            <button onclick="divisao(3)">Completo</button>
+        </div>
+
+        <p id="out_divisao"></p>
+        <p id="out_resto"></p>
+    </div>
+
+
+
+    <footer></footer>
+</body>
+
+</html>
+
+<script>
+    function calc(operacao) {
+        switch (operacao) {
+            case 1:
+                out_operacao.innerHTML = `A soma entre ${ipt_n1_01.value} e ${ipt_n2_01.value} é ${Number(ipt_n1_01.value) + Number(ipt_n2_01.value)}`
+                break
+            case 2:
+                out_operacao.innerHTML = `A diferença entre ${ipt_n1_01.value} e ${ipt_n2_01.value} é ${Number(ipt_n1_01.value) - Number(ipt_n2_01.value)}`
+                break
+            case 3:
+                out_operacao.innerHTML = `O produto entre ${ipt_n1_01.value} e ${ipt_n2_01.value} é ${Number(ipt_n1_01.value) * Number(ipt_n2_01.value)}`
+                break
+            case 4:
+                out_operacao.innerHTML = `A razão entre ${ipt_n1_01.value} e ${ipt_n2_01.value} é ${Number(ipt_n1_01.value) / Number(ipt_n2_01.value)}`
+                break
+        }
+    }
+
+    function aposentadoria(genero) {
+        let idade = 0
+        let oqFalta = 0
+
+        switch (genero) {
+            case 1:
+                idade = ipt_idade_02.value;
+                oqFalta = 0
+                if (idade < 70) {
+                    oqFalta = 70 - idade;
+                    out_aposentadoria.innerHTML = `Falta ${oqFalta} anos para você se aposentar.`
+                }
+                else {
+                    out_aposentadoria.innerHTML = `Você já pode se aposentar.`
+                }
+                break
+            case 2:
+                idade = ipt_idade_02.value;
+                oqFalta = 0
+                if (idade < 60) {
+                    oqFalta = 60 - idade;
+                    out_aposentadoria.innerHTML = `Falta ${oqFalta} anos para você se aposentar.`
+                }
+                else {
+                    out_aposentadoria.innerHTML = `Você já pode se aposentar.`
+                }
+                break
+        }
+    }
+
+    function divisao(dvd){
+        switch (dvd){
+            case 1:
+                out_divisao.innerHTML = `A divisao de ${ipt_n1_03.value} por ${ipt_n2_03.value} é: ${Number(ipt_n1_03.value) / Number(ipt_n2_03.value)}`
+                out_resto.innerHTML = ""
+                break
+            case 2:
+                out_resto.innerHTML = `O resto de ${ipt_n1_03.value} por ${ipt_n2_03.value} é: ${Number(ipt_n1_03.value) % Number(ipt_n2_03.value)}`
+                out_divisao.innerHTML = ""
+                break
+            case 3:
+                out_resto.innerHTML = `O resto de ${ipt_n1_03.value} por ${ipt_n2_03.value} é: ${Number(ipt_n1_03.value) % Number(ipt_n2_03.value)}`
+                out_divisao.innerHTML = `A divisao de ${ipt_n1_03.value} por ${ipt_n2_03.value} é: ${Number(ipt_n1_03.value) / Number(ipt_n2_03.value)}`
+                break
+        }
+    }
+
+</script>
