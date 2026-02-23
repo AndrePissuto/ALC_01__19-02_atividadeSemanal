@@ -116,6 +116,19 @@
 
 
     </div>
+
+    <div>
+        <h3>Ex 8</h3>
+        Insira a quantidade de horas de sono: <input type="number" name="" id="ipt_horasSono">
+        <br>
+        <button onclick="horasSono()">Calcular sono</button>
+        <br>
+        <p id="out_horasSonoA"></p>
+    </div>
+   
+   <div>
+        <h3>Ex 9</h3>
+   </div>
     <footer></footer>
 </body>
 
@@ -211,5 +224,13 @@
 
     }
 
+    function horasSono(){
+        let faseA = ipt_horasSono.value * 0.05
+        let faseB = ipt_horasSono.value * 0.45
+        let faseC = ipt_horasSono.value * 0.30
+        let faseD = ipt_horasSono.value * 0.20
+
+        out_horasSonoA.innerHTML = `${faseA} horas na fase 1` + "<br>" +  `${faseB} horas na fase 2` + "<br>" +  `${faseC} horas na fase C` + "<br>" +  `${faseD} horas na fase REM`
+    }
 
 </script>
