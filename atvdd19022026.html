@@ -125,17 +125,59 @@
         <br>
         <p id="out_horasSonoA"></p>
     </div>
-   
-   <div>
+
+    <div>
         <h3>Ex 9</h3>
-   </div>
-    <footer></footer>
+        Insira a quantidade de votos do candidato A: <input type="number" name="" id="candidatoA">
+        <br>
+        Insira a quantidade de votos do candidato B: <input type="number" name="" id="candidatoB">
+        <br>
+        Insira a quantidade de votos em branco: <input type="number" name="" id="votosBranco">
+        <br>
+        Insira a quantidade de votos nulos: <input type="number" name="" id="votosNulos">
+        <br>
+        <button onclick="eleicao()">Resultado da eleição</button>
+        <br>
+        <p id="out_eleicao"></p>
+    </div>
+
+    <div>
+        <h3>Ex 10</h3>
+        Insira um sabor de pizza: <input type="text" name="" id="sabor">
+        <br>
+        Insira o preço da pizza: <input type="number" name="" id="precoPizza">
+        <br>
+        Insira a quantidade de amigos que irão comer a pizza: <input type="number" name="" id="qtdAmigos">
+        <br>
+        <button></button>
+        <p></p>
+    </div>
+
+    <div>
+        <h3>Ex 11</h3>
+        Insira o seu peso em kg: <input type="number" name="" id="pesoIMC">
+        <br>
+        Insira a sua altura em m: <input type="number" name="" id="alturaIMC">
+        <br>
+        <button onclick="imc()">Calcular IMC</button>
+        <br>
+        <p id="out_IMC"></p>
+    </div>
+
+    <div>
+        <h3>Ex 11</h3>
+        <input type="text" name="" id="">
+    </div>
 </body>
 
 </html>
 
 <script>
+
+    
+
     function calc(operacao) {
+        
         switch (operacao) {
             case 1:
                 out_operacao.innerHTML = `A soma entre ${ipt_n1_01.value} e ${ipt_n2_01.value} é ${Number(ipt_n1_01.value) + Number(ipt_n2_01.value)}`
@@ -214,23 +256,38 @@
         mediaAtividade.innerHTML = `${nomeAluno.value}, a média das suas atividades é: ${soma / 3}`;
     }
 
-    function notas(){
+    function notas() {
         let atvContinuada = continuada.value
         let atvSemestral = semestral.value
         let nomeAluno = nomeAluno_07.value
         let media = atvContinuada * 0.4 + atvSemestral * 0.6
 
-        out_notas.innerHTML = `A media de ${nomeAluno} vai ser ${media}`
+        out_notas.innerHTML = `A media de ${nomeAluno} vai ser ${media.toFixed(2)}`
 
     }
 
-    function horasSono(){
+    function horasSono() {
         let faseA = ipt_horasSono.value * 0.05
         let faseB = ipt_horasSono.value * 0.45
         let faseC = ipt_horasSono.value * 0.30
         let faseD = ipt_horasSono.value * 0.20
 
-        out_horasSonoA.innerHTML = `${faseA} horas na fase 1` + "<br>" +  `${faseB} horas na fase 2` + "<br>" +  `${faseC} horas na fase C` + "<br>" +  `${faseD} horas na fase REM`
+        out_horasSonoA.innerHTML = `${faseA} horas na fase 1` + "<br>" + `${faseB} horas na fase 2` + "<br>" + `${faseC} horas na fase C` + "<br>" + `${faseD} horas na fase REM`
+    }
+
+    function eleicao() {
+        let total = Number(candidatoA.value) + Number(candidatoB.value) + Number(votosBranco.value) + Number(votosNulos.value)
+        let invalidos = Number(votosBranco.value) + Number(votosNulos.value)
+        let porA = 100 * Number(candidatoA.value) / total
+        let porB = 100 * Number(candidatoB.value) / total
+        let porInvalidos = 100 * invalidos / total
+
+        out_eleicao.innerHTML = `Total de votos: ${total} <br> Candidato A: ${porA.toFixed(2)}% (${candidatoA.value} votos) <br> Candidato B: ${porB.toFixed(2)}% (${candidatoB.value} votos) <br> Inválidos: ${porInvalidos.toFixed(2)}% (${invalidos} votos)`
+    }
+
+    function imc() {
+        let Indicemc = Number(pesoIMC.value) / (Number(alturaIMC.value) * Number(alturaIMC.value))
+        out_IMC.innerHTML = `o seu imc é: ${Indicemc.toFixed(2)}`
     }
 
 </script>
