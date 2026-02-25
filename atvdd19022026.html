@@ -10,6 +10,7 @@
 <body>
     <header></header>
     <h1>Atividade semanal</h1>
+    <h2>Parte 1</h2>
 
     <div>
         <h3>Ex 1</h3>
@@ -149,8 +150,8 @@
         <br>
         Insira a quantidade de amigos que irão comer a pizza: <input type="number" name="" id="qtdAmigos">
         <br>
-        <button></button>
-        <p></p>
+        <button onclick="valorPizza()">calcular valor pizza</button>
+        <p id="out_saborPizza"></p>
     </div>
 
     <div>
@@ -165,8 +166,96 @@
     </div>
 
     <div>
-        <h3>Ex 11</h3>
-        <input type="text" name="" id="">
+        <h3>Ex 12</h3>
+        Insira a sua forca base: <input type="number" name="" id="forcaBase">
+        <br>
+        <br>
+        <p>Transformar em:</p>
+        <div>
+            <button onclick="sayajin(1)">SSJ</button>
+            <button onclick="sayajin(2)">SSJ2</button>
+            <button onclick="sayajin(3)">SSJ3</button>
+        </div>
+        <p id="out_sayajin"></p>
+    </div>
+
+    <div>
+        <h3>Ex 13</h3>
+        Insira o valor da passagem do onibus: <input type="number" name="" id="passagemBusao">
+        <br>
+        Insira a quantidade de viagens que você faz por mês: <input type="number" name="" id="passagemPorMes">
+        <br>
+        Insira a quilometragem da sua casa até o seu trabalho: <input type="number" name="" id="kmCasaTrabalho">
+        <br>
+        <button onclick="VT()">Calcular VT</button>
+        <p id="out_VT"></p>
+
+    </div>
+
+    <div>
+        <h3>Ex 14</h3>
+        Insira a sua forca base: <input type="number" name="" id="forcaBase">
+        <br>
+        <br>
+        <p>Transformar em:</p>
+        <div>
+            <button onclick="sayajin(1)">SSJ</button>
+            <button onclick="sayajin(2)">SSJ2</button>
+            <button onclick="sayajin(3)">SSJ3</button>
+        </div>
+        <p id="out_sayajin"></p>
+    </div>
+
+    <div>
+        <h3>Ex 15</h3>
+        Insira o seu peso em kg: <input type="number" name="" id="pesoIMC">
+        <br>
+        Insira a sua altura em m: <input type="number" name="" id="alturaIMC">
+        <br>
+        <button onclick="imc()">Calcular IMC</button>
+        <br>
+        <p id="out_IMC"></p>
+    </div>
+
+    <h2>Parte 2</h2>
+
+    <div>
+        <h3>Ex 1</h3>
+        <br>
+        <div>
+            <button onclick="banco(1)">Receber 100</button>
+            <button onclick="banco(2)">Pagar 50</button>
+        </div>
+        <br>
+        <p id="out_banco"></p>
+
+
+    </div>
+
+    <div>
+        <h3>Ex 2</h3>
+        Insira um valor para depositar/retirar: <input type="number" name="" id="depRet">
+        <br>
+        <div>
+            <button onclick="depositoRetirada(1)">Depositar</button>
+            <button onclick="depositoRetirada(2)">Retirar</button>
+        </div>
+        <p id="out_depret"></p>
+    </div>
+
+    <div>
+        <h3>Ex 3</h3>
+        Insira o valor adiquirido com peças: <input type="number" name="" id="pecas">
+        <br>
+        Insira o valor adiquirido com serviços: <input type="number" name="" id="servicos">
+        <br>
+        Insira o percentual de impostos: <input type="number" name="" id="impostos">
+        <br>
+        Insira os gastos do mês: <input type="number" name="" id="gastos">
+        <br>
+        <button onclick="empresa()">Acumular</button>
+        <br>
+        <p id="out_empresa"></p>
     </div>
 </body>
 
@@ -174,10 +263,9 @@
 
 <script>
 
-    
-
+    /*Parte 1*/
     function calc(operacao) {
-        
+
         switch (operacao) {
             case 1:
                 out_operacao.innerHTML = `A soma entre ${ipt_n1_01.value} e ${ipt_n2_01.value} é ${Number(ipt_n1_01.value) + Number(ipt_n2_01.value)}`
@@ -285,9 +373,94 @@
         out_eleicao.innerHTML = `Total de votos: ${total} <br> Candidato A: ${porA.toFixed(2)}% (${candidatoA.value} votos) <br> Candidato B: ${porB.toFixed(2)}% (${candidatoB.value} votos) <br> Inválidos: ${porInvalidos.toFixed(2)}% (${invalidos} votos)`
     }
 
+    function valorPizza() {
+        let saborPizza = sabor.value
+        let pPizza = Number(precoPizza.value) + Number(precoPizza.value) * 0.1
+        let quantidadeAmigos = Number(qtdAmigos.value)
+
+        out_saborPizza.innerHTML = `Cada amigo vai colaborar com R$${(pPizza / quantidadeAmigos).toFixed(2)} para a pizza de ${saborPizza}.`
+    }
+
     function imc() {
         let Indicemc = Number(pesoIMC.value) / (Number(alturaIMC.value) * Number(alturaIMC.value))
         out_IMC.innerHTML = `o seu imc é: ${Indicemc.toFixed(2)}`
+    }
+
+    function sayajin(SSJ) {
+        switch (SSJ) {
+            case 1:
+                out_sayajin.innerHTML = `Após se transformar em SSJ, o ki desse Sayajin passa a ser de ${Number(forcaBase.value) * 50}`
+                break
+            case 2:
+                out_sayajin.innerHTML = `Após se transformar em SSJ2, o ki desse Sayajin passa a ser de ${Number(forcaBase.value) * 100}`
+                break
+            case 3:
+                out_sayajin.innerHTML = `Após se transformar em SSJ3, o ki desse Sayajin passa a ser de ${Number(forcaBase.value) * 200}`
+                break
+        }
+    }
+
+    function VT() {
+        let km = Number(kmCasaTrabalho.value) /*km*/
+        let precoPassagem = Number(passagemBusao.value) /*R$*/
+        let qtdPassagensDeOnibus = Number(passagemPorMes.value) * 0.9 /*int*/
+        let qtdPassagensDeUber = Number(passagemPorMes.value) - qtdPassagensDeOnibus /*int*/
+        let totalOnibus = qtdPassagensDeOnibus * precoPassagem /*R$*/
+        let totalUber = qtdPassagensDeUber * 0.75 * km /*R$*/
+        let total = totalOnibus + totalUber /*R$*/
+        console.log(qtdPassagensDeOnibus)
+        console.log(qtdPassagensDeUber)
+
+        out_VT.innerHTML = `Você vai gastar R$${total.toFixed(2)} por mês com transporte.`
+
+    }
+
+    /*Parte 2*/
+
+    var saldo1 = 0
+
+    function banco(opcao) {
+        switch (opcao) {
+            case 1:
+                saldo1 = saldo1 + 100
+                out_banco.innerHTML = `Transferência de R$100 recebida! saldo atual: R$${saldo1}`
+                console.log(saldo1)
+                break
+            case 2:
+                saldo1 = saldo1 - 50
+                out_banco.innerHTML = `Pagamento de R$50 efetuado! saldo atual: R$${saldo1}`
+                break
+        }
+    }
+
+    var saldo2 = 0
+
+    function depositoRetirada(opcao){
+        if(opcao == 1){
+            saldo2 = saldo2 + Number(depRet.value)
+            out_depret.innerHTML = `Depósito de R$${Number(depRet.value)} efetuado! Saldo atual: R$${saldo2}`
+        }
+        if(opcao == 2){
+            saldo2 = saldo2 - Number(depRet.value)
+            out_depret.innerHTML = `Retirada de R$${Number(depRet.value)} efetuada! Saldo atual: R$${saldo2}`
+
+        }
+    }
+
+
+    var mes = 0
+    var acumulo = 0
+
+    function empresa(){
+        
+        mes = mes + 1
+        let totalRecebido = Number(pecas.value) + Number(servicos.value)
+        let valorImposto = totalRecebido * Number(impostos.value)/ 100
+        let saldoFinal = totalRecebido - valorImposto - Number(gastos.value)
+
+        acumulo = acumulo + saldoFinal
+        
+        out_empresa.innerHTML = `Resumo do mês ${mes} <br> Total recebido = R$${totalRecebido} <br> Valor do Imposto = R$${valorImposto} <br> Saldo Final de R$${saldoFinal} <br> Acumulado até o Momento = R$${acumulo}`
     }
 
 </script>
