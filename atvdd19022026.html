@@ -257,6 +257,19 @@
         <br>
         <p id="out_empresa"></p>
     </div>
+
+    <div>
+        <h3>Ex 4</h3>
+        Insira a quantidade de dias de operação: <input type="number" name="" id="diasOp">
+        <button onclick="TVM(1)">Processar DIAS</button>
+        <br>
+        <div>
+            <button onclick="TVM(2)">Stop Operação</button>
+            <button onclick="TVM(3)">Reiniciar Processo</button>
+        </div>
+        <br>
+        <p id="out_TVM"></p>
+    </div>
 </body>
 
 </html>
@@ -461,6 +474,27 @@
         acumulo = acumulo + saldoFinal
         
         out_empresa.innerHTML = `Resumo do mês ${mes} <br> Total recebido = R$${totalRecebido} <br> Valor do Imposto = R$${valorImposto} <br> Saldo Final de R$${saldoFinal} <br> Acumulado até o Momento = R$${acumulo}`
+    }
+
+
+    var TVMh = 1000 
+    function TVM(opcao){
+
+        let diasPHoras = Number(diasOp.value) * 24 /*Horas*/
+        
+        switch(opcao){
+            case 1:
+                out_TVM.innerHTML = out_TVM.innerHTML + `O TVM anterior era de ${TVMh} horas, após ${Number(diasOp.value)} dias de operação o TVM passou para ${TVMh = TVMh - diasPHoras} horas <br>`
+                break
+            case 2:
+                out_TVM.innerHTML = out_TVM.innerHTML + `O TVM anterior era de ${TVMh} horas, após o Stop de operação o TVM passou para ${TVMh = TVMh + diasPHoras} horas <br>`
+                break
+            case 3:
+                out_TVM.innerHTML = out_TVM.innerHTML + `Ainda existia  ${TVMh} horas, com o reinicio do processo o TVM passou para 1000 horas <br>`
+                TVMh = 1000 
+                break
+        }
+
     }
 
 </script>
